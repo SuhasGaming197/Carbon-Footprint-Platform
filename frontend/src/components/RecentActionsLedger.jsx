@@ -8,7 +8,7 @@ export default function RecentActionsLedger({ actions, onDelete }) {
     return (
       <div
         data-testid={DASHBOARD.recentActionsEmpty}
-        className="text-[#6B7A60] py-8 border-t border-[#C7D6B0]"
+        className="text-[#5C6B53] py-8 border-t border-[#C7D6B0]"
       >
         No actions logged yet today.
       </div>
@@ -38,7 +38,7 @@ export default function RecentActionsLedger({ actions, onDelete }) {
               <button
                 type="button"
                 onClick={() => onDelete(a.id)}
-                className="text-xs text-[#A2AE92] hover:text-[#D97A4F] transition-colors duration-200 opacity-0 group-hover:opacity-100"
+                className="text-xs text-[#8E9E80] hover:text-[#D97A4F] transition-colors duration-200 opacity-0 group-hover:opacity-100"
                 aria-label={`Remove ${a.label}`}
               >
                 remove

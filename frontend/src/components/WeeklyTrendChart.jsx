@@ -22,10 +22,10 @@ export default function WeeklyTrendChart({ series, baseline }) {
   }));
 
   return (
-    <section data-testid={DASHBOARD.weeklyTrendChart} className="earth-fade-up earth-stagger-3">
+    <section data-testid={DASHBOARD.weeklyTrendChart} className="earth-fade-up earth-stagger-3" aria-label="Weekly carbon footprint trend chart">
       <p className="earth-overline mb-4">Last 7 days</p>
       <div className="bg-[#E8F0DD] p-6 md:p-8">
-        <div style={{ width: "100%", height: 220 }}>
+        <div style={{ width: "100%", height: 220 }} role="img" aria-label={`Daily footprint for the past 7 days. ${(series || []).map((p) => `${dayLabel(p.date)}: ${p.kg_co2e} kg CO2e`).join(", ")}`}>
           <ResponsiveContainer>
             <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
@@ -39,12 +39,12 @@ export default function WeeklyTrendChart({ series, baseline }) {
                 dataKey="day"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#6B7A60", fontFamily: "Outfit", fontSize: 12 }}
+                tick={{ fill: "#5C6B53", fontFamily: "Outfit", fontSize: 12 }}
               />
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#6B7A60", fontFamily: "Outfit", fontSize: 12 }}
+                tick={{ fill: "#5C6B53", fontFamily: "Outfit", fontSize: 12 }}
                 width={40}
               />
               {baseline && (

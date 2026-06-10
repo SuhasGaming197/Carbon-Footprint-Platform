@@ -53,7 +53,7 @@ export default function HeroMetric({ totalKg, baselineKg, localAverageKg, deltaV
             {loading ? "—" : safeTotal.toFixed(1)}
           </span>
           <div className="pb-4">
-            <span className="font-serif italic text-2xl text-[#6B7A60]">kg CO₂e</span>
+            <span className="font-serif italic text-2xl text-[#5C6B53]">kg CO₂e</span>
           </div>
         </div>
 
@@ -66,15 +66,20 @@ export default function HeroMetric({ totalKg, baselineKg, localAverageKg, deltaV
           >
             {deltaLabel}
           </span>
-          <span data-testid={DASHBOARD.heroMetricLabel} className="text-sm text-[#6B7A60]">
+          <span data-testid={DASHBOARD.heroMetricLabel} className="text-sm text-[#5C6B53]">
             Baseline {safeBaseline.toFixed(1)} kg · Local avg {Number(localAverageKg ?? 0).toFixed(1)} kg
           </span>
         </div>
       </div>
 
       <div className="md:col-span-4 flex md:justify-end">
-        <div className="relative" style={{ width: 200, height: 200 }}>
-          <svg width="200" height="200" viewBox="0 0 200 200" className="rotate-[-90deg]">
+        <div
+          className="relative"
+          style={{ width: 200, height: 200 }}
+          role="img"
+          aria-label={`${ringPct.toFixed(0)} percent of baseline used today`}
+        >
+          <svg width="200" height="200" viewBox="0 0 200 200" className="rotate-[-90deg]" aria-hidden="true">
             <circle
               cx="100"
               cy="100"

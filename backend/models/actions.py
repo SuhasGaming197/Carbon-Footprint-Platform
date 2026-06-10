@@ -37,8 +37,8 @@ class DailyAction(BaseDocument):
 class DailyActionCreate(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    user_id: str
-    date: Optional[str] = None  # defaults to today server-side
-    action_key: str
-    quantity: float = 1.0
-    note: Optional[str] = None
+    user_id: str = Field(..., max_length=100)
+    date: Optional[str] = Field(None, max_length=10)  # "YYYY-MM-DD"
+    action_key: str = Field(..., max_length=80)
+    quantity: float = Field(1.0, ge=0, le=100000)
+    note: Optional[str] = Field(None, max_length=500)

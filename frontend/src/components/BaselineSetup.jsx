@@ -44,8 +44,9 @@ export default function BaselineSetup({ user, onSave }) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
         <div>
-          <label className="block earth-overline mb-2">Personal baseline (kg/day)</label>
+          <label htmlFor="baseline-daily" className="block earth-overline mb-2">Personal baseline (kg/day)</label>
           <input
+            id="baseline-daily"
             data-testid={DASHBOARD.baselineSetupBaseline}
             type="number"
             step="0.1"
@@ -56,8 +57,9 @@ export default function BaselineSetup({ user, onSave }) {
           />
         </div>
         <div>
-          <label className="block earth-overline mb-2">Local average (kg/day)</label>
+          <label htmlFor="baseline-local" className="block earth-overline mb-2">Local average (kg/day)</label>
           <input
+            id="baseline-local"
             data-testid={DASHBOARD.baselineSetupLocal}
             type="number"
             step="0.1"

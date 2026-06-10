@@ -50,7 +50,7 @@ export default function InsightsCard({ insights, loading, onRefresh }) {
         className="mt-8 space-y-5"
       >
         {suggestions.length === 0 && !loading && (
-          <li className="text-[#6B7A60]">Log some actions to unlock tailored suggestions.</li>
+          <li className="text-[#5C6B53]">Log some actions to unlock tailored suggestions.</li>
         )}
         {suggestions.map((s, i) => (
           <li

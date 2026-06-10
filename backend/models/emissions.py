@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from .base import BaseDocument
 
@@ -25,9 +25,9 @@ class EmissionsEntry(BaseDocument):
 class EmissionsEntryCreate(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    key: str
-    category: str
-    label: str
-    unit: str
-    kg_co2e_per_unit: float
-    description: Optional[str] = None
+    key: str = Field(..., max_length=80)
+    category: str = Field(..., max_length=30)
+    label: str = Field(..., max_length=120)
+    unit: str = Field(..., max_length=20)
+    kg_co2e_per_unit: float = Field(..., ge=0, le=100000)
+    description: Optional[str] = Field(None, max_length=400)

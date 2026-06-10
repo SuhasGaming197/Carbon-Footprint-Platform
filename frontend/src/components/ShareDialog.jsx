@@ -15,12 +15,30 @@ export const SHARE_DIALOG_TEST_IDS = {
 
 export default function ShareDialog({ open, onClose, data }) {
   const cardRef = useRef(null);
+  const closeBtnRef = useRef(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (!open) setCopied(false);
-  }, [open]);
+    if (!open) {
+      setCopied(false);
+      return undefined;
+    }
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    // Focus close button when dialog opens for keyboard users
+    const t = setTimeout(() => closeBtnRef.current?.focus(), 50);
+    // Prevent body scroll while open
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      clearTimeout(t);
+      document.body.style.overflow = prev;
+    };
+  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -111,6 +129,9 @@ export default function ShareDialog({ open, onClose, data }) {
   return (
     <div
       data-testid={SHARE_DIALOG_TEST_IDS.container}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="share-dialog-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#163A0E]/70 backdrop-blur-sm earth-fade-up"
       style={{ animationDuration: "300ms" }}
       onClick={onClose}
@@ -120,18 +141,19 @@ export default function ShareDialog({ open, onClose, data }) {
         onClick={(e) => e.stopPropagation()}
       >
         <button
+          ref={closeBtnRef}
           type="button"
           data-testid={SHARE_DIALOG_TEST_IDS.closeButton}
           onClick={onClose}
           className="absolute top-4 right-4 p-2 text-[#3F5236] hover:text-[#2E5F1F] transition-colors duration-200"
-          aria-label="Close"
+          aria-label="Close share dialog"
         >
-          <X size={20} strokeWidth={1.5} />
+          <X size={20} strokeWidth={1.5} aria-hidden="true" />
         </button>
 
         <div className="p-8">
           <p className="earth-overline mb-2">Share today&rsquo;s footprint</p>
-          <h3 className="font-serif text-3xl text-[#1F2A1A] tracking-tight mb-6">
+          <h3 id="share-dialog-title" className="font-serif text-3xl text-[#1F2A1A] tracking-tight mb-6">
             Your daily card
           </h3>
 

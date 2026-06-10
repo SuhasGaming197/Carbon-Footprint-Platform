@@ -9,8 +9,8 @@
   --earth-border: #C7D6B0;
   --earth-text: #1F2A1A;
   --earth-text-secondary: #3F5236;
-  --earth-text-muted: #6B7A60;
-  --earth-text-faint: #A2AE92;
+  --earth-text-muted: #5C6B53;
+  --earth-text-faint: #8E9E80;
   --earth-sage: #4F8A3A;
   --earth-sage-deep: #2E5F1F;
   --earth-leaf: #6DBE45;
@@ -136,10 +136,11 @@ body {
   color: var(--earth-text);
 }
 
-.earth-divider {
-  height: 1px;
-  background: var(--earth-border);
-  border: none;
+.earth-btn:focus-visible,
+.earth-btn-ghost:focus-visible,
+.earth-input:focus-visible {
+  outline: 2px solid var(--earth-sage-deep) !important;
+  outline-offset: 2px;
 }
 
 /* Overline label style */
