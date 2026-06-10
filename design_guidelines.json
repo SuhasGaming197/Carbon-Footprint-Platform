@@ -1,0 +1,99 @@
+{
+  "theme_archetype": {
+    "theme": "Light",
+    "archetype": "1 (Organic & Earthy)",
+    "mood": "Calm, grounded, organic, sophisticated, editorial, non-cliche."
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Playfair Display",
+      "body": "Outfit",
+      "mono": "JetBrains Mono"
+    },
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-none text-[#2C2C2A] font-serif",
+      "h2": "text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight text-[#2C2C2A] font-serif",
+      "h3": "text-xl sm:text-2xl tracking-tight text-[#2C2C2A] font-serif",
+      "h4": "text-lg sm:text-xl font-medium text-[#4A4A46]",
+      "body": "text-base leading-relaxed text-[#5C5C58] font-sans",
+      "overline": "text-xs uppercase tracking-[0.2em] text-[#7A7A76] font-medium"
+    }
+  },
+  "colors": {
+    "backgrounds": {
+      "page": "bg-[#F9F8F6]",
+      "card": "bg-[#F0EFEA]",
+      "card_highlight": "bg-[#E6E4DF]"
+    },
+    "text": {
+      "primary": "text-[#2C2C2A]",
+      "secondary": "text-[#5C5C58]",
+      "muted": "text-[#7A7A76]",
+      "inverse": "text-[#F9F8F6]"
+    },
+    "accents": {
+      "sage_green": "bg-[#818C78]",
+      "sage_green_text": "text-[#818C78]",
+      "terracotta": "text-[#C07F67]",
+      "terracotta_bg": "bg-[#C07F67]"
+    },
+    "borders": "border-[#E1DFD8]"
+  },
+  "layout_and_spacing": {
+    "container": "max-w-7xl mx-auto px-6 lg:px-12 py-12 lg:py-24",
+    "grid": "grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12",
+    "card_spacing": "p-8 md:p-10",
+    "style": "Asymmetric, generous whitespace. Cards should be either flat solid surfaces without borders, or have a very subtle 1px border. No heavy drop shadows. Rely on container spacing instead of lines to separate content."
+  },
+  "components_strategy": {
+    "hero_metric": {
+      "concept": "Editorial Typography Focus. Large stylized metric placed directly on the page background, left-aligned, not in a card.",
+      "visuals": "Massive serif number paired with an elegant, thin SVG progress ring. No heavy gradients.",
+      "data_testid": "hero-metric-display"
+    },
+    "quick_log_form": {
+      "concept": "Invisible Form. Do not use standard Shadcn bordered inputs.",
+      "visuals": "Inputs and Selects should have bg-transparent, no rounded borders, just border-b border-[#E1DFD8] (bottom line). Action button is a matte sage green rectangle.",
+      "data_testid": "quick-log-form-container"
+    },
+    "insights_card": {
+      "concept": "Editorial Text Box.",
+      "visuals": "Warm beige background (bg-[#F0EFEA]), generous padding (p-10). Use terracotta text for warnings or highest-emission callouts.",
+      "data_testid": "personalized-insights-card"
+    },
+    "gamification_panel": {
+      "concept": "Minimalist Bento.",
+      "visuals": "Display Points, Streak, and Milestone in small adjoining blocks. Use muted sage for the Points block to give it weight.",
+      "data_testid": "gamification-stats-panel"
+    },
+    "recent_actions_list": {
+      "concept": "Clean Ledger.",
+      "visuals": "Left-aligned list. Use 'overline' style for dates. Values in kg CO2e should be right-aligned and muted.",
+      "data_testid": "recent-actions-ledger"
+    },
+    "trend_chart": {
+      "concept": "Sophisticated Data.",
+      "visuals": "Recharts area chart or bar chart. Use #818C78 (sage) for data fill. Hide axes grid lines or make them extremely faint (#E1DFD8).",
+      "data_testid": "weekly-trend-chart"
+    }
+  },
+  "motion": {
+    "hover_states": "Subtle background darken on hover. No bouncy scales. transition-colors duration-300.",
+    "page_load": "Fade in content sequentially."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use sparingly. Prefer typography over icons where possible. Keep stroke-width to 1.5 for elegance."
+  },
+  "instructions_to_main_agent": [
+    "Create a React dashboard in /app/frontend using Tailwind CSS.",
+    "Do NOT use default Shadcn 'Vercel' looks. Strip out rounded borders from Shadcn components if they look too generic, and use flat/sharp or extremely subtle roundness (rounded-sm).",
+    "Strictly follow the color hex codes provided in the colors section to maintain the 'earthy editorial' vibe. Avoid standard Tailwind greens.",
+    "Implement the Layout & Spacing rules: Use grid-cols-12 for fine-grained asymmetric placement (e.g., hero metric spanning col-span-8, gamification col-span-4).",
+    "Add 'Playfair Display' and 'Outfit' to Google Fonts in index.html.",
+    "Ensure all interactive elements have their respective data-testid attributes.",
+    "Use Recharts for the weekly trend chart, applying the sage green color.",
+    "The components must be modular and ready to wire to FastAPI endpoints.",
+    "Do not use generic eco-stock imagery. If images are strictly needed, prefer abstract subtle textures or purely rely on typography."
+  ]
+}
