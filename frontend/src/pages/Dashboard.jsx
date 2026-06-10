@@ -9,6 +9,7 @@ import GamificationPanel from "@/components/GamificationPanel";
 import RecentActionsLedger from "@/components/RecentActionsLedger";
 import WeeklyTrendChart from "@/components/WeeklyTrendChart";
 import BaselineSetup from "@/components/BaselineSetup";
+import ShareDialog from "@/components/ShareDialog";
 
 export default function Dashboard() {
   const [user, setUser] = useState(null);
@@ -19,6 +20,7 @@ export default function Dashboard() {
   const [gamification, setGamification] = useState(null);
   const [loading, setLoading] = useState(true);
   const [insightsLoading, setInsightsLoading] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
 
   const today = new Date().toISOString().slice(0, 10);
 
@@ -132,6 +134,7 @@ export default function Dashboard() {
           localAverageKg={insights?.local_average_kg}
           deltaVsBaseline={insights?.delta_vs_baseline}
           loading={!insights}
+          onShare={() => setShareOpen(true)}
         />
 
         <hr className="earth-divider my-16" />
@@ -178,6 +181,21 @@ export default function Dashboard() {
           <span className="font-mono">Adapted from Veridian decentralized diagnostics</span>
         </footer>
       </div>
+
+      <ShareDialog
+        open={shareOpen}
+        onClose={() => setShareOpen(false)}
+        data={{
+          total: insights?.total_kg ?? 0,
+          baseline: insights?.baseline_kg ?? 0,
+          delta: insights?.delta_vs_baseline ?? 0,
+          streak: gamification?.active_streak_days ?? 0,
+          points: gamification?.total_points ?? 0,
+          date: today,
+          location: user?.location || "",
+          name: user?.name || "",
+        }}
+      />
     </div>
   );
 }

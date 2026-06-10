@@ -34,4 +34,7 @@ export const DASHBOARD = {
   baselineSetupSave: "baseline-setup-save",
   baselineSetupBaseline: "baseline-setup-baseline",
   baselineSetupLocal: "baseline-setup-local",
+
+  shareButton: "hero-share-button",
+  shareDialog: "share-dialog-container",
 };

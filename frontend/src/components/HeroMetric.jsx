@@ -1,11 +1,12 @@
 import { useMemo } from "react";
+import { Share2 } from "lucide-react";
 import { DASHBOARD } from "@/constants/testIds";
 
 /**
  * Editorial hero metric: massive serif number + thin sage progress ring.
  * Left-aligned, sitting directly on the page background — no card chrome.
  */
-export default function HeroMetric({ totalKg, baselineKg, localAverageKg, deltaVsBaseline, loading }) {
+export default function HeroMetric({ totalKg, baselineKg, localAverageKg, deltaVsBaseline, loading, onShare }) {
   const safeTotal = Number(totalKg ?? 0);
   const safeBaseline = Number(baselineKg ?? 16);
   const ringPct = useMemo(() => {
@@ -29,7 +30,20 @@ export default function HeroMetric({ totalKg, baselineKg, localAverageKg, deltaV
       className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center earth-fade-up"
     >
       <div className="md:col-span-8">
-        <p className="earth-overline mb-6">Today · Net Carbon Footprint</p>
+        <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
+          <p className="earth-overline">Today · Net Carbon Footprint</p>
+          {onShare && (
+            <button
+              type="button"
+              data-testid={DASHBOARD.shareButton}
+              onClick={onShare}
+              className="earth-btn-ghost flex items-center gap-2"
+            >
+              <Share2 size={12} strokeWidth={1.5} />
+              Share today
+            </button>
+          )}
+        </div>
         <div className="flex items-end gap-4 flex-wrap">
           <span
             data-testid={DASHBOARD.heroMetricValue}
