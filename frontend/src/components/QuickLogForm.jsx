@@ -68,8 +68,9 @@ export default function QuickLogForm({ emissions, userId, onLogged }) {
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-5">
         <div className="md:col-span-4">
-          <label className="block earth-overline mb-2">Category</label>
+          <label htmlFor="ql-category" className="block earth-overline mb-2">Category</label>
           <select
+            id="ql-category"
             data-testid={DASHBOARD.quickLogCategorySelect}
             className="earth-input"
             value={category}
@@ -88,8 +89,9 @@ export default function QuickLogForm({ emissions, userId, onLogged }) {
         </div>
 
         <div className="md:col-span-5">
-          <label className="block earth-overline mb-2">Action</label>
+          <label htmlFor="ql-action" className="block earth-overline mb-2">Action</label>
           <select
+            id="ql-action"
             data-testid={DASHBOARD.quickLogActionSelect}
             className="earth-input"
             value={actionKey}
@@ -106,10 +108,11 @@ export default function QuickLogForm({ emissions, userId, onLogged }) {
         </div>
 
         <div className="md:col-span-3">
-          <label className="block earth-overline mb-2">
+          <label htmlFor="ql-quantity" className="block earth-overline mb-2">
             Quantity {selectedAction ? `(${selectedAction.unit})` : ""}
           </label>
           <input
+            id="ql-quantity"
             data-testid={DASHBOARD.quickLogQuantityInput}
             type="number"
             min="0"
@@ -122,7 +125,7 @@ export default function QuickLogForm({ emissions, userId, onLogged }) {
       </div>
 
       <div className="mt-8 flex items-center justify-between flex-wrap gap-4">
-        <span className="text-sm text-[#6B7A60]">
+        <span className="text-sm text-[#5C6B53]">
           {estimatedKg
             ? `Estimated impact: ${estimatedKg} kg CO₂e`
             : "Select an action to preview the impact."}

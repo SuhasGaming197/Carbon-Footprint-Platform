@@ -195,7 +195,7 @@ const ShareableFootprintCard = forwardRef(function ShareableFootprintCard(
                 fontSize: 16,
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
-                color: "#A2AE92",
+                color: "#8E9E80",
                 marginBottom: 12,
               }}
             >
@@ -222,7 +222,7 @@ const ShareableFootprintCard = forwardRef(function ShareableFootprintCard(
                 fontSize: 16,
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
-                color: "#A2AE92",
+                color: "#8E9E80",
                 marginBottom: 12,
               }}
             >
@@ -253,14 +253,14 @@ const ShareableFootprintCard = forwardRef(function ShareableFootprintCard(
             </div>
           )}
           {location && (
-            <div style={{ fontSize: 18, color: "#A2AE92" }}>{location}</div>
+            <div style={{ fontSize: 18, color: "#8E9E80" }}>{location}</div>
           )}
           <div
             style={{
               marginTop: 20,
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: 14,
-              color: "#6B7A60",
+              color: "#5C6B53",
               letterSpacing: "0.08em",
             }}
           >

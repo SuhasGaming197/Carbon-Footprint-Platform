@@ -15,42 +15,42 @@ class UserProfile(BaseDocument):
     compare a given day against an individual benchmark and a regional one.
     """
 
-    name: str
+    name: str = Field(..., max_length=100)
     email: Optional[EmailStr] = None
-    location: Optional[str] = None  # e.g. "Berlin, DE"
-    household_size: int = 1
+    location: Optional[str] = Field(None, max_length=120)
+    household_size: int = Field(1, ge=1, le=20)
 
     # Baseline (kg CO2e / day) — what this user typically emits.
-    baseline_daily_kg: float = 16.0
+    baseline_daily_kg: float = Field(16.0, ge=0, le=1000)
     # Regional average (kg CO2e / day) — pulled from public data, editable.
-    local_average_kg: float = 13.0
+    local_average_kg: float = Field(13.0, ge=0, le=1000)
 
     # Lifestyle preferences, free-form so the LLM can use them as context.
-    transport_preference: Optional[str] = None  # "car", "metro", "bike", ...
-    diet_preference: Optional[str] = None  # "omnivore", "vegetarian", "vegan"
+    transport_preference: Optional[str] = Field(None, max_length=50)
+    diet_preference: Optional[str] = Field(None, max_length=50)
 
 
 class UserProfileCreate(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    name: str
+    name: str = Field(..., max_length=100)
     email: Optional[EmailStr] = None
-    location: Optional[str] = None
-    household_size: int = 1
-    baseline_daily_kg: float = 16.0
-    local_average_kg: float = 13.0
-    transport_preference: Optional[str] = None
-    diet_preference: Optional[str] = None
+    location: Optional[str] = Field(None, max_length=120)
+    household_size: int = Field(1, ge=1, le=20)
+    baseline_daily_kg: float = Field(16.0, ge=0, le=1000)
+    local_average_kg: float = Field(13.0, ge=0, le=1000)
+    transport_preference: Optional[str] = Field(None, max_length=50)
+    diet_preference: Optional[str] = Field(None, max_length=50)
 
 
 class UserProfileUpdate(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    name: Optional[str] = None
+    name: Optional[str] = Field(None, max_length=100)
     email: Optional[EmailStr] = None
-    location: Optional[str] = None
-    household_size: Optional[int] = None
-    baseline_daily_kg: Optional[float] = None
-    local_average_kg: Optional[float] = None
-    transport_preference: Optional[str] = None
-    diet_preference: Optional[str] = None
+    location: Optional[str] = Field(None, max_length=120)
+    household_size: Optional[int] = Field(None, ge=1, le=20)
+    baseline_daily_kg: Optional[float] = Field(None, ge=0, le=1000)
+    local_average_kg: Optional[float] = Field(None, ge=0, le=1000)
+    transport_preference: Optional[str] = Field(None, max_length=50)
+    diet_preference: Optional[str] = Field(None, max_length=50)

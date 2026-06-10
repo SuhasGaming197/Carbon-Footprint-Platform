@@ -32,10 +32,29 @@ SYSTEM_MESSAGE = (
 )
 
 
+def _sanitise_ctx(ctx: dict[str, Any]) -> dict[str, Any]:
+    """Cap string lengths + strip control characters before forwarding to the
+    LLM. Prevents prompt-injection via long user-controlled fields and keeps
+    the token budget predictable.
+    """
+    def _clean(v: Any, limit: int = 200) -> Any:
+        if isinstance(v, str):
+            cleaned = "".join(ch for ch in v if ch.isprintable() or ch in " \t")
+            return cleaned[:limit]
+        if isinstance(v, list):
+            return [_clean(x, limit) for x in v[:50]]
+        if isinstance(v, dict):
+            return {k: _clean(val, limit) for k, val in v.items()}
+        return v
+
+    return _clean(ctx)
+
+
 def _build_user_prompt(ctx: dict[str, Any]) -> str:
+    safe = _sanitise_ctx(ctx)
     return (
         "Here is today's carbon footprint context for the user. Generate the JSON.\n\n"
-        f"{json.dumps(ctx, indent=2)}"
+        f"{json.dumps(safe, indent=2)}"
     )
 
 

@@ -35,7 +35,7 @@ export default function GamificationPanel({ stats, loading }) {
         <p className="font-serif text-4xl md:text-5xl mt-3 text-[#1F2A1A] leading-none">
           {loading ? "—" : streak}
         </p>
-        <p className="text-xs mt-3 text-[#6B7A60]">day{streak === 1 ? "" : "s"} under baseline</p>
+        <p className="text-xs mt-3 text-[#5C6B53]">day{streak === 1 ? "" : "s"} under baseline</p>
       </div>
 
       {/* Next milestone */}
@@ -47,13 +47,13 @@ export default function GamificationPanel({ stats, loading }) {
         <p className="font-serif text-2xl md:text-3xl mt-3 text-[#1F2A1A] leading-tight">
           {loading ? "—" : next?.name}
         </p>
-        <div className="mt-3 h-[2px] bg-[#B7E08A] relative overflow-hidden">
+        <div className="mt-3 h-[2px] bg-[#B7E08A] relative overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(next?.progress_pct ?? 0)} aria-label="Progress to next milestone">
           <div
             className="absolute inset-y-0 left-0 bg-[#4F8A3A] transition-all duration-700"
             style={{ width: `${next?.progress_pct ?? 0}%` }}
           />
         </div>
-        <p className="text-xs mt-2 text-[#6B7A60]">
+        <p className="text-xs mt-2 text-[#5C6B53]">
           {next?.remaining ?? 0} pts to {next?.name}
         </p>
       </div>

@@ -91,7 +91,7 @@ export default function Dashboard() {
     return (
       <div
         data-testid={DASHBOARD.bootstrapLoading}
-        className="min-h-screen flex items-center justify-center text-[#6B7A60]"
+        className="min-h-screen flex items-center justify-center text-[#5C6B53]"
       >
         <span className="font-serif italic text-2xl">Loading your footprint…</span>
       </div>
@@ -124,7 +124,7 @@ export default function Dashboard() {
           </div>
           <div className="text-right">
             <p className="earth-overline">{user?.name}</p>
-            <p className="text-sm text-[#6B7A60] mt-1">{user?.location || "—"}</p>
+            <p className="text-sm text-[#5C6B53] mt-1">{user?.location || "—"}</p>
           </div>
         </header>
 
@@ -176,7 +176,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <footer className="mt-24 pt-8 border-t border-[#C7D6B0] text-xs text-[#6B7A60] flex justify-between flex-wrap gap-3">
+        <footer className="mt-24 pt-8 border-t border-[#C7D6B0] text-xs text-[#5C6B53] flex justify-between flex-wrap gap-3">
           <span>Phase 1 · Architecture · Diagnostics · Gamification</span>
           <span className="font-mono">Adapted from Veridian decentralized diagnostics</span>
         </footer>
